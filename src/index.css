@@ -1,5 +1,6 @@
 @import "./styles/tokens.css";
 @import "./components/ui/ui.css";
+@import "./styles/app.css";
 @import "./components/components.css";
 @import "./pages/design-system.css";
 
