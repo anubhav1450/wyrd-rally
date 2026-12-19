@@ -145,6 +145,11 @@ export function DesignSystemPage({ theme, onToggleTheme }) {
                 onChange={(e) => setDemoInput(e.target.value)}
                 onClear={() => setDemoInput("")}
               />
+              <Input
+                label="Invoice amount"
+                defaultValue="12,0x"
+                error="Enter a number, for example 12000"
+              />
               <Select
                 id="ds-select"
                 label="Tool filter"
@@ -161,11 +166,13 @@ export function DesignSystemPage({ theme, onToggleTheme }) {
         </Card>
 
         <Card>
-          <CardHeader title="StatusTag" subtitle="Makes whose court the ball is in unmistakable" />
+          <CardHeader title="StatusTag" subtitle="Whose court the ball is in, and for how long. From 5 days the age turns red and the tag gets a ring." />
           <CardBody>
             <div className="r-cluster">
-              <StatusTag tone="us" />
-              <StatusTag tone="them" />
+              <StatusTag tone="us" days={1} />
+              <StatusTag tone="us" days={7} />
+              <StatusTag tone="them" days={2} />
+              <StatusTag tone="them" days={9} />
               <StatusTag tone="late" />
               <StatusTag tone="warn" />
               <StatusTag tone="done" />
@@ -188,6 +195,9 @@ export function DesignSystemPage({ theme, onToggleTheme }) {
                 { value: "done", label: "Done", count: 2 },
               ]}
             />
+            <div role="tabpanel" id={`panel-${demoTab}`} aria-labelledby={`tab-${demoTab}`} className="r-lead">
+              Showing items where it is: {demoTab === "us" ? "our move" : demoTab === "them" ? "their move" : "done"}
+            </div>
           </CardBody>
         </Card>
       </div>

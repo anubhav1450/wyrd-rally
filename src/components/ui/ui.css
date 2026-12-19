@@ -423,3 +423,13 @@
   font-size: var(--text-xs);
   color: var(--ink-soft);
 }
+
+/* Field hint and error */
+.r-field__note { margin: var(--space-1) 0 0; font-size: var(--text-xs); color: var(--ink-muted); }
+.r-field--error .r-input, .r-field--error .r-select { border-color: var(--late); }
+.r-field--error .r-field__note { color: var(--late); font-weight: 600; }
+
+/* StatusTag age: how long the ball has sat in this court */
+.r-tag__age { font-family: var(--font-mono); font-weight: 500; opacity: 0.9; }
+.r-tag.is-stalled { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--late); }
+.r-tag.is-stalled .r-tag__age { color: var(--late); font-weight: 700; opacity: 1; }

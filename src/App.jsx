@@ -1,14 +1,22 @@
 import useHashRoute from "./useHashRoute.js";
-import DesignSystem from "./pages/DesignSystem.jsx";
+import useTheme from "./useTheme.js";
+import { DesignSystemPage } from "./pages/DesignSystemPage.jsx";
 
 export default function App() {
   const route = useHashRoute();
-  if (route === "/design-system") return <DesignSystem />;
+  const [theme, toggleTheme] = useTheme();
+
   return (
-    <main style={{ padding: "var(--space-8)" }}>
-      <h1>Rally</h1>
-      <p>Whose move is it?</p>
-      <p><a href="#/design-system">Design system</a></p>
+    <main className="r-main">
+      {route === "/design-system" ? (
+        <DesignSystemPage theme={theme} onToggleTheme={toggleTheme} />
+      ) : (
+        <>
+          <h1 className="r-h1">Rally</h1>
+          <p className="r-lead">Whose move is it?</p>
+          <p><a href="#/design-system">Design system</a></p>
+        </>
+      )}
     </main>
   );
 }
