@@ -1,5 +1,7 @@
 @import "./styles/tokens.css";
+@import "./components/ui/ui.css";
 @import "./components/components.css";
+@import "./pages/design-system.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { min-height: 100%; }
