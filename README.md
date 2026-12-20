@@ -2,7 +2,8 @@
 
 Projects, Clients, Finance, Hiring and Sales in one app, built around one question that every item in every tool can answer: **whose move is it?**
 
-- Live: _to be added after deploy_
+- Live: https://anubhav1450.github.io/wyrd-rally/
+- Code: https://github.com/anubhav1450/wyrd-rally
 - Built for the Wyrd "Five apps, one home" brief (Part 2 of the frontend intern trial).
 
 ## The idea
