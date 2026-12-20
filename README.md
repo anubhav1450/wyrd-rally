@@ -17,6 +17,14 @@ The five tools look different but share one thing: every task, invoice, candidat
 
 Think of a relay race. At any moment the baton is either in our hands or in someone else's, and the whole game is knowing which. Rally shows that for every piece of work, so nobody has to ask "are we waiting on them, or are they waiting on us?"
 
+```mermaid
+flowchart LR
+    U["Our move<br/>the next step is ours"] -- "we pass the ball" --> T["Waiting on them<br/>client, candidate, vendor"]
+    T -- "they reply" --> U
+    U -- "finished" --> D["Done"]
+    T -. "waiting too long" .-> N["Nudge at 24h, 48h, 72h"]
+```
+
 Everything else is built from that: how long the ball has been in a court, when a follow-up is due, how often it has gone back and forth.
 
 **What is not new.** The brief itself asks to make "waiting on client vs waiting on us" obvious, and "ball in court" already exists elsewhere (for example in Procore's RFIs). What we did is apply one model across five tools and make the waiting time derive from dates instead of being typed in. I did a light search and found no product doing exactly this, but I cannot prove none exists.
@@ -29,6 +37,28 @@ Everything else is built from that: how long the ball has been in a court, when 
 | **Before the client call** | One page per client, pulled from all five tools. The client's last message sits at the top, visible without scrolling on a laptop and a phone. Then a rule-based opener, what we owe them, what they owe us, what they may raise, what moved since the last call, and a countdown. |
 | **Tool pages** | One tool's items, grouped by court. |
 | **Design system** | Colour, type scale, spacing and all eight components, with a theme switch. |
+
+**Home.** Left is what we must do, right is what we are waiting for. Red means late.
+
+<img src="docs/home.png" alt="Home screen" width="760">
+
+**Before the client call.** The client's last message is at the top. Next to it, a suggested way to open the call.
+
+<img src="docs/call-page.png" alt="Before the client call page" width="760">
+
+One client, pulled from all five tools:
+
+```mermaid
+flowchart LR
+    P[Projects] --> B
+    C[Clients] --> B
+    F[Finance] --> B
+    H[Hiring] --> B
+    S[Sales] --> B
+    B["One client,<br/>one page"] --> M["Their last message"]
+    B --> L["We owe them / They owe us"]
+    B --> R["What they may raise"]
+```
 
 **Navigation and the two-tool person.** The sidebar has a "View as" switch. Editor sees only Projects and Clients under "Your tools". The other three sit under a collapsible "More tools", so nobody is locked out. Home says how many items are waiting in tools outside the current view.
 
