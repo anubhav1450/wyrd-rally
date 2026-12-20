@@ -136,7 +136,7 @@ export default function Shell({ route, role, onRoleChange, theme, onToggleTheme,
             ))}
           </Select>
           <p className="r-role-hint">
-            {role.label}: {role.subtitle.toLowerCase()}. Other tools stay one click away under "More tools".
+            {role.label}: {role.subtitle.toLowerCase()}.{others.length > 0 && ' Other tools stay one click away under "More tools".'}
           </p>
           <Button className="r-desktop-theme-btn" variant="ghost" size="sm" onClick={onToggleTheme}>
             {theme === "dark" ? "☀ Light theme" : "◐ Dark theme"}
