@@ -54,6 +54,18 @@ export function waitingHours(item, now = DEMO_NOW) {
   return (now - start) / HOUR;
 }
 
+/** Follow-up rhythm for items waiting on someone else: first nudge at 24h, second at 48h, escalate at 72h. */
+export const NUDGE_BANDS = [
+  { level: 3, afterHours: 72, label: "Escalate" },
+  { level: 2, afterHours: 48, label: "Second nudge due" },
+  { level: 1, afterHours: 24, label: "Follow-up due" },
+];
+
+export function nudgeFor(hours) {
+  if (hours == null) return null;
+  return NUDGE_BANDS.find((b) => hours >= b.afterHours) || null;
+}
+
 function dueLabel(dueAt) {
   const d = calendarDays(DEMO_NOW, dueAt);
   if (d === 0) return "Today";
@@ -86,6 +98,7 @@ export function withClock(item) {
     dueLabel: dueLabel(item.dueAt),
     ageLabel: ageLabel(item, isLate, dueToday),
     waitingHours: item.move === "them" ? waitingHours(item) : null,
+    nudge: item.move === "them" ? nudgeFor(waitingHours(item)) : null,
     bounces: bounceCount(item.history),
   };
 }

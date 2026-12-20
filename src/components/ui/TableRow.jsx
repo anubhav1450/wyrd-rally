@@ -9,6 +9,7 @@ export function TableRow({
   move = "us",
   isLate = false,
   ageLabel,
+  nudge,
   owner,
   actions,
 }) {
@@ -28,6 +29,9 @@ export function TableRow({
 
       <div className="r-row__tags">
         {isLate && move !== "done" && <StatusTag tone="late" label="Late" />}
+        {nudge && move === "them" && (
+          <StatusTag tone={nudge.level >= 3 ? "late" : "warn"} label={nudge.label} />
+        )}
         <StatusTag tone={move} />
       </div>
 

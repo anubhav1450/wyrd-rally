@@ -315,10 +315,10 @@ export const RAW_ITEMS = [
     detail: "Senior DaVinci Colourist · Portfolio review complete",
     move: "them",
     dueAt: "2026-12-22T17:00+05:30",
-    courtSince: "2026-12-20T02:30+05:30",
+    courtSince: "2026-12-21T03:30+05:30",
     lastTheirActivityAt: null,
     history: [
-      { at: "2026-12-20T02:30+05:30", to: "them", by: "Team", note: "Waiting on their reply" },
+      { at: "2026-12-21T03:30+05:30", to: "them", by: "Team", note: "Waiting on their reply" },
     ],
     owner: "Kabir Malhotra (Candidate)",
     nextStep: "Waiting on Kabir's rate card & Nov 24–26 availability",

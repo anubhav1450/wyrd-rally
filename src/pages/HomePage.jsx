@@ -8,7 +8,7 @@ const SHOW_FIRST = 6;
 
 /** Higher score = needs attention sooner. Late work first, then what is due today, then by priority. */
 function attention(item) {
-  return (item.isLate ? 100 : 0) + (item.dueToday ? 50 : 0) + (PRIORITY_POINTS[item.priority] || 0);
+  return (item.isLate ? 100 : 0) + (item.dueToday ? 50 : 0) + (PRIORITY_POINTS[item.priority] || 0) + (item.nudge ? item.nudge.level * 10 : 0);
 }
 
 function Stat({ label, value, sub, tone, onClick, pressed }) {
@@ -50,6 +50,7 @@ function Column({ move, title, subtitle, items, empty }) {
                 move={i.move}
                 isLate={i.isLate}
                 ageLabel={i.ageLabel}
+                nudge={i.nudge}
                 owner={i.owner}
               />
             ))}
@@ -70,7 +71,7 @@ function Column({ move, title, subtitle, items, empty }) {
 /** Home: what needs attention today across the tools in this role, split by whose move it is. */
 export default function HomePage({ role }) {
   const [tool, setTool] = useState("all");
-  const [focus, setFocus] = useState(null); // null | "late" | "today"
+  const [focus, setFocus] = useState(null); // null | "late" | "today" | "nudge"
 
   const roleItems = INITIAL_ITEMS.filter((i) => role.tools.includes(i.tool) && i.move !== "done");
   const hiddenItems = INITIAL_ITEMS.filter((i) => !role.tools.includes(i.tool) && i.move !== "done");
@@ -82,8 +83,9 @@ export default function HomePage({ role }) {
 
   const late = scoped.filter((i) => i.isLate).length;
   const today = scoped.filter((i) => i.dueToday).length;
+  const nudges = scoped.filter((i) => i.nudge).length;
   const visible = scoped
-    .filter((i) => (focus === "late" ? i.isLate : focus === "today" ? i.dueToday : true))
+    .filter((i) => (focus === "late" ? i.isLate : focus === "today" ? i.dueToday : focus === "nudge" ? i.nudge : true))
     .sort((a, b) => attention(b) - attention(a));
   const us = visible.filter((i) => i.move === "us");
   const them = visible.filter((i) => i.move === "them");
@@ -97,6 +99,13 @@ export default function HomePage({ role }) {
           <p className="r-lead">Everything that is waiting, split by whose move it is.</p>
         </div>
         <div className="r-head-actions">
+          <Button
+            variant={focus === "nudge" ? "primary" : "secondary"}
+            aria-pressed={focus === "nudge"}
+            onClick={() => setFocus(focus === "nudge" ? null : "nudge")}
+          >
+            Follow-ups due ({nudges})
+          </Button>
           <Select label="Tool" id="home-tool" value={activeTool} onChange={(e) => setTool(e.target.value)}>
             <option value="all">All my tools</option>
             {TOOLS.filter((t) => role.tools.includes(t.id)).map((t) => (

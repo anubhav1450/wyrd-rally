@@ -53,6 +53,7 @@ export default function ToolPage({ toolId, role, onShowAll }) {
                   move={i.move}
                   isLate={i.isLate}
                   ageLabel={i.ageLabel}
+                  nudge={i.nudge}
                   owner={i.owner}
                 />
               ))}
