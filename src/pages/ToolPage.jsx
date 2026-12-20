@@ -1,5 +1,7 @@
 import { Alert, Button, Card, CardBody, CardHeader, EmptyState, TableRow } from "../components/ui";
-import { INITIAL_ITEMS, TOOL_MAP } from "../data/rallyData.js";
+import { TOOL_MAP } from "../data/rallyData.js";
+import { useRally } from "../store.js";
+import PassBall from "../components/PassBall.jsx";
 
 const GROUPS = [
   { move: "us", title: "Our move", subtitle: "The next step is ours" },
@@ -9,11 +11,12 @@ const GROUPS = [
 
 /** One tool's items, split by whose move it is. */
 export default function ToolPage({ toolId, role, onShowAll }) {
+  const { items: allItems } = useRally();
   const tool = TOOL_MAP[toolId];
   if (!tool) {
     return <EmptyState title="That tool does not exist" description="Pick one from the sidebar." />;
   }
-  const items = INITIAL_ITEMS.filter((i) => i.tool === toolId);
+  const items = allItems.filter((i) => i.tool === toolId);
   const hiddenForRole = !role.tools.includes(toolId);
 
   return (
@@ -54,6 +57,8 @@ export default function ToolPage({ toolId, role, onShowAll }) {
                   isLate={i.isLate}
                   ageLabel={i.ageLabel}
                   nudge={i.nudge}
+                  stuck={i.stuck}
+                  actions={<PassBall item={i} />}
                   owner={i.owner}
                 />
               ))}

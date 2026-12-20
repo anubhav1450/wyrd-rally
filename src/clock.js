@@ -3,6 +3,9 @@
 // To use the real clock instead, change DEMO_NOW to `new Date()`.
 export const DEMO_NOW = new Date("2026-12-21T10:30:00+05:30");
 
+/** An item that has crossed between us and them this many times is flagged as stuck in a rally. */
+export const STUCK_AT = 3;
+
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
@@ -100,5 +103,6 @@ export function withClock(item) {
     waitingHours: item.move === "them" ? waitingHours(item) : null,
     nudge: item.move === "them" ? nudgeFor(waitingHours(item)) : null,
     bounces: bounceCount(item.history),
+    stuck: bounceCount(item.history) >= STUCK_AT ? bounceCount(item.history) : 0,
   };
 }

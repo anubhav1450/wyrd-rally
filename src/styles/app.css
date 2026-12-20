@@ -424,3 +424,17 @@ a.r-nav-item { text-decoration: none; }
 .r-stat-btn--done:hover, .r-stat-btn--done.is-static:hover { border-left-color: var(--done); }
 .r-stat-btn--warn:hover, .r-stat-btn--warn.is-static:hover { border-left-color: var(--warn); }
 .r-more-row { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); }
+
+/* Pass the ball */
+.r-pass { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; align-items: flex-start; }
+.r-pass__form { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; width: 100%; max-width: 36rem; }
+.r-pass__form .r-field { flex: 1 1 14rem; }
+.r-pass__buttons { display: flex; gap: var(--space-2); }
+.r-pass__history { font-size: var(--text-xs); color: var(--ink-soft); }
+.r-pass__history summary { cursor: pointer; min-height: 1.75rem; display: inline-flex; align-items: center; }
+.r-pass__history ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+.r-pass__history li span { color: var(--ink-muted); }
+
+.r-toast-region { position: fixed; left: 50%; bottom: var(--space-5); transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 2rem); }
+.r-toast { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); background: var(--ink); color: var(--surface); border-radius: var(--radius-md); font-size: var(--text-sm); box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+.r-toast .r-btn { color: inherit; text-decoration: underline; }

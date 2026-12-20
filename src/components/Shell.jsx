@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Select } from "./ui";
-import { INITIAL_ITEMS, ROLE_PRESETS, TOOLS } from "../data/rallyData.js";
+import { ROLE_PRESETS, TOOLS } from "../data/rallyData.js";
+import { useRally } from "../store.js";
 
-function ourMoveCount(toolId) {
-  return INITIAL_ITEMS.filter((i) => i.tool === toolId && i.move === "us").length;
+function ourMoveCount(items, toolId) {
+  return items.filter((i) => i.tool === toolId && i.move === "us").length;
 }
 
 function NavLink({ href, active, muted, children, badge }) {
@@ -25,6 +26,7 @@ function NavLink({ href, active, muted, children, badge }) {
  * so nobody is locked out of a tool and nobody has to wade through five to find two.
  */
 export default function Shell({ route, role, onRoleChange, theme, onToggleTheme, children }) {
+  const { items } = useRally();
   // The menu is "open at" a route, so navigating anywhere closes it without an effect.
   const [openAt, setOpenAt] = useState(null);
   const open = openAt === route;
@@ -90,7 +92,7 @@ export default function Shell({ route, role, onRoleChange, theme, onToggleTheme,
         <nav className="r-nav-section" aria-label="Your tools">
           <p className="r-nav-label">Your tools</p>
           {mine.map((t) => (
-            <NavLink key={t.id} href={`#/tools/${t.id}`} active={route === `/tools/${t.id}`} badge={ourMoveCount(t.id)}>
+            <NavLink key={t.id} href={`#/tools/${t.id}`} active={route === `/tools/${t.id}`} badge={ourMoveCount(items, t.id)}>
               {t.label}
             </NavLink>
           ))}

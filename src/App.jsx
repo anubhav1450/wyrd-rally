@@ -2,6 +2,7 @@ import useHashRoute from "./useHashRoute.js";
 import useTheme from "./useTheme.js";
 import useRole from "./useRole.js";
 import Shell from "./components/Shell.jsx";
+import MoveNotice from "./components/MoveNotice.jsx";
 import ToolPage from "./pages/ToolPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { DesignSystemPage } from "./pages/DesignSystemPage.jsx";
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <Shell route={route} role={role} onRoleChange={setRole} theme={theme} onToggleTheme={toggleTheme}>
       <main className="r-main" id="main">{page}</main>
+      <MoveNotice />
     </Shell>
   );
 }

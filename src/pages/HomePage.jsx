@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, Card, CardBody, CardHeader, EmptyState, Select, TableRow } from "../components/ui";
-import { CLIENTS, INITIAL_ITEMS, TOOLS, TOOL_MAP } from "../data/rallyData.js";
+import { CLIENTS, TOOLS, TOOL_MAP } from "../data/rallyData.js";
+import { useRally } from "../store.js";
+import PassBall from "../components/PassBall.jsx";
 
 const CLIENT_NAME = Object.fromEntries(CLIENTS.map((c) => [c.id, c.name]));
 const PRIORITY_POINTS = { urgent: 30, high: 15, normal: 0 };
@@ -51,6 +53,8 @@ function Column({ move, title, subtitle, items, empty }) {
                 isLate={i.isLate}
                 ageLabel={i.ageLabel}
                 nudge={i.nudge}
+                stuck={i.stuck}
+                actions={<PassBall item={i} />}
                 owner={i.owner}
               />
             ))}
@@ -73,8 +77,9 @@ export default function HomePage({ role }) {
   const [tool, setTool] = useState("all");
   const [focus, setFocus] = useState(null); // null | "late" | "today" | "nudge"
 
-  const roleItems = INITIAL_ITEMS.filter((i) => role.tools.includes(i.tool) && i.move !== "done");
-  const hiddenItems = INITIAL_ITEMS.filter((i) => !role.tools.includes(i.tool) && i.move !== "done");
+  const { items: allItems } = useRally();
+  const roleItems = allItems.filter((i) => role.tools.includes(i.tool) && i.move !== "done");
+  const hiddenItems = allItems.filter((i) => !role.tools.includes(i.tool) && i.move !== "done");
   const hiddenTools = TOOLS.filter((t) => !role.tools.includes(t.id) && hiddenItems.some((i) => i.tool === t.id));
 
   // If the role changes and the chosen tool is no longer in it, fall back to all tools.
