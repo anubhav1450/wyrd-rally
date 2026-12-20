@@ -196,6 +196,7 @@
 }
 
 .r-card__body {
+  container-type: inline-size;
   padding: var(--space-4) var(--space-5);
 }
 
@@ -344,7 +345,8 @@
   padding-top: var(--space-1);
 }
 
-@media (max-width: 720px) {
+/* Rows adapt to the width of the card they sit in (not the screen), so they also work in two columns */
+@container (max-width: 46rem) {
   .r-row {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: var(--space-3) var(--space-4);

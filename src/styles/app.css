@@ -243,6 +243,7 @@
 .r-stat-btn--them { border-left-color: var(--them); }
 .r-stat-btn--late { border-left-color: var(--late); }
 .r-stat-btn--done { border-left-color: var(--done); }
+.r-stat-btn--warn { border-left-color: var(--warn); }
 
 .r-stat-label {
   font-size: var(--text-xs);
@@ -412,3 +413,14 @@ a.r-nav-item { text-decoration: none; }
 @media (max-width: 960px) {
   .r-sidebar:not(.is-open) { visibility: hidden; transition: transform var(--dur-base) var(--ease), visibility 0s linear var(--dur-base); }
 }
+
+/* Home: static stat tiles and the "show more" row */
+.r-stat-btn.is-static { cursor: default; }
+.r-stat-btn.is-static:hover { background: var(--surface); border-color: var(--line); }
+/* Keep the coloured left edge on hover (the generic hover rule would grey it out) */
+.r-stat-btn--us:hover, .r-stat-btn--us.is-static:hover { border-left-color: var(--us); }
+.r-stat-btn--them:hover, .r-stat-btn--them.is-static:hover { border-left-color: var(--them); }
+.r-stat-btn--late:hover, .r-stat-btn--late.is-static:hover { border-left-color: var(--late); }
+.r-stat-btn--done:hover, .r-stat-btn--done.is-static:hover { border-left-color: var(--done); }
+.r-stat-btn--warn:hover, .r-stat-btn--warn.is-static:hover { border-left-color: var(--warn); }
+.r-more-row { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); }
