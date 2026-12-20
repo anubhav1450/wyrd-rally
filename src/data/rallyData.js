@@ -44,7 +44,8 @@ export const CLIENTS = [
     accountLead: "Riya Menon",
     contactName: "Kavita Nair",
     contactRole: "Brand Head · Sunrise Foods",
-    callTime: "Today · 10:30 AM (in 10 mins)",
+    callAt: "2026-12-21T10:40+05:30",
+    lastCallAt: "2026-12-16T11:00+05:30",
     callAgenda: [
       "Lock Chai 30s sound mix before 1:00 PM delivery",
       "Get Oats launch storyboard sign-off so Mihir can finalize captions",
@@ -65,7 +66,8 @@ export const CLIENTS = [
     accountLead: "Arjun Kale",
     contactName: "Meera Deshmukh",
     contactRole: "VP Marketing · Bloom Skincare",
-    callTime: "Today · 12:00 PM",
+    callAt: "2026-12-21T12:00+05:30",
+    lastCallAt: "2026-12-17T12:00+05:30",
     callAgenda: [
       "Unblock Bloom Men shoot props list (stalled 4 days awaiting studio SKU list)",
       "Collect client colour-grade notes on Glow hero film v2",
@@ -86,7 +88,8 @@ export const CLIENTS = [
     accountLead: "Arjun Kale",
     contactName: "Rohan Sethi",
     contactRole: "Digital Lead · Kestrel EV",
-    callTime: "Today · 3:30 PM",
+    callAt: "2026-12-21T15:30+05:30",
+    lastCallAt: "2026-12-18T15:30+05:30",
     callAgenda: [
       "Approve Kestrel EV 30s script draft (blocked on legal disclaimer line)",
       "Confirm test-track location permit for Friday shoot",
@@ -107,7 +110,8 @@ export const CLIENTS = [
     accountLead: "Riya Menon",
     contactName: "Devika Rao",
     contactRole: "Campaign Manager · Northwind 5G",
-    callTime: "Tomorrow · 11:00 AM",
+    callAt: "2026-12-22T11:00+05:30",
+    lastCallAt: "2026-12-15T11:00+05:30",
     callAgenda: [
       "Deliver Northwind 5G final 9:16 + 16:9 export pack today",
       "Confirm shoot prep checklist sign-off sent Tuesday",

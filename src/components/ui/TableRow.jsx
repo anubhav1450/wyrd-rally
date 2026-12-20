@@ -33,7 +33,7 @@ export function TableRow({
         {nudge && move === "them" && (
           <StatusTag tone={nudge.level >= 3 ? "late" : "warn"} label={nudge.label} />
         )}
-        {stuck && move !== "done" && <StatusTag tone="warn" label={`Stuck in a rally ×${stuck}`} />}
+        {stuck > 0 && move !== "done" && <StatusTag tone="warn" label={`Stuck in a rally ×${stuck}`} />}
         <StatusTag tone={move} />
       </div>
 

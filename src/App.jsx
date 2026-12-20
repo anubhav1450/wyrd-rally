@@ -5,6 +5,7 @@ import Shell from "./components/Shell.jsx";
 import MoveNotice from "./components/MoveNotice.jsx";
 import ToolPage from "./pages/ToolPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
+import CallPage from "./pages/CallPage.jsx";
 import { DesignSystemPage } from "./pages/DesignSystemPage.jsx";
 import { EmptyState } from "./components/ui";
 import { ROLE_PRESETS } from "./data/rallyData.js";
@@ -19,6 +20,8 @@ export default function App() {
     page = <DesignSystemPage theme={theme} onToggleTheme={toggleTheme} />;
   } else if (route.startsWith("/tools/")) {
     page = <ToolPage toolId={route.split("/")[2]} role={role} onShowAll={() => setRole(ROLE_PRESETS[0].id)} />;
+  } else if (/^\/clients\/[^/]+\/call$/.test(route)) {
+    page = <CallPage clientId={route.split("/")[2]} />;
   } else if (route === "/") {
     page = <HomePage role={role} />;
   } else {

@@ -106,3 +106,19 @@ export function withClock(item) {
     stuck: bounceCount(item.history) >= STUCK_AT ? bounceCount(item.history) : 0,
   };
 }
+
+const PAGE_LOADED = Date.now();
+
+/** The demo "now" plus the real seconds since the page opened, so countdowns visibly tick. */
+export function liveNow() {
+  return new Date(DEMO_NOW.getTime() + (Date.now() - PAGE_LOADED));
+}
+
+/** "Today · 12:00 PM" / "Tomorrow · 11:00 AM" / "Mon 22 Dec · 11:00 AM". */
+export function formatWhen(iso, now = DEMO_NOW) {
+  const d = new Date(iso);
+  const days = calendarDays(now, d);
+  const time = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+  const day = days === 0 ? "Today" : days === 1 ? "Tomorrow" : days === -1 ? "Yesterday" : d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+  return `${day} · ${time}`;
+}

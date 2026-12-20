@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Select } from "./ui";
-import { ROLE_PRESETS, TOOLS } from "../data/rallyData.js";
+import { CLIENTS, ROLE_PRESETS, TOOLS } from "../data/rallyData.js";
 import { useRally } from "../store.js";
 
 function ourMoveCount(items, toolId) {
   return items.filter((i) => i.tool === toolId && i.move === "us").length;
 }
+
+const nextCall = [...CLIENTS].sort((a, b) => new Date(a.callAt) - new Date(b.callAt))[0];
 
 function NavLink({ href, active, muted, children, badge }) {
   return (
@@ -87,6 +89,7 @@ export default function Shell({ route, role, onRoleChange, theme, onToggleTheme,
 
         <nav className="r-nav-section" aria-label="Main">
           <NavLink href="#/" active={route === "/"}>Home</NavLink>
+          <NavLink href={`#/clients/${nextCall.id}/call`} active={/^\/clients\/.+\/call$/.test(route)}>Before the call</NavLink>
         </nav>
 
         <nav className="r-nav-section" aria-label="Your tools">

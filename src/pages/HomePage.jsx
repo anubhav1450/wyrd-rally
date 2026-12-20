@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, Button, Card, CardBody, CardHeader, EmptyState, Select, TableRow } from "../components/ui";
 import { CLIENTS, TOOLS, TOOL_MAP } from "../data/rallyData.js";
 import { useRally } from "../store.js";
+import { formatWhen } from "../clock.js";
 import PassBall from "../components/PassBall.jsx";
 
 const CLIENT_NAME = Object.fromEntries(CLIENTS.map((c) => [c.id, c.name]));
@@ -119,6 +120,15 @@ export default function HomePage({ role }) {
           </Select>
         </div>
       </header>
+
+      <nav className="r-calls" aria-label="Today's client calls">
+        <span className="r-calls__label">Calls</span>
+        {[...CLIENTS].sort((a, b) => new Date(a.callAt) - new Date(b.callAt)).map((c) => (
+          <a key={c.id} className="r-calls__link" href={`#/clients/${c.id}/call`}>
+            <strong>{c.name}</strong> <span>{formatWhen(c.callAt)}</span>
+          </a>
+        ))}
+      </nav>
 
       <div className="r-grid-4">
         <Stat tone="us" label="Our move" value={scoped.filter((i) => i.move === "us").length} sub="next step is ours" />
