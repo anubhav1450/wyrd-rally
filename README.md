@@ -5,6 +5,7 @@ Projects, Clients, Finance, Hiring and Sales in one app, built around one questi
 - Live: https://anubhav1450.github.io/wyrd-rally/
 - Code: https://github.com/anubhav1450/wyrd-rally
 - Built for the Wyrd "Five apps, one home" brief (Part 2 of the frontend intern trial).
+- Research and product notes: [research.md](research.md). It holds what I read before building, what I found, and what I decided because of it.
 
 ## The idea
 
@@ -13,6 +14,8 @@ The five tools look different but share one thing: every task, invoice, candidat
 - **Our move:** the next step is ours.
 - **Waiting on them:** a client, candidate, vendor or prospect has the ball.
 - **Done.**
+
+Think of a relay race. At any moment the baton is either in our hands or in someone else's, and the whole game is knowing which. Rally shows that for every piece of work, so nobody has to ask "are we waiting on them, or are they waiting on us?"
 
 Everything else is built from that: how long the ball has been in a court, when a follow-up is due, how often it has gone back and forth.
 
