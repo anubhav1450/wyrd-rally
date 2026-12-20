@@ -8,7 +8,7 @@ const SHOW_FIRST = 6;
 
 /** Higher score = needs attention sooner. Late work first, then what is due today, then by priority. */
 function attention(item) {
-  return (item.isLate ? 100 : 0) + (item.dueLabel === "Today" ? 50 : 0) + (PRIORITY_POINTS[item.priority] || 0);
+  return (item.isLate ? 100 : 0) + (item.dueToday ? 50 : 0) + (PRIORITY_POINTS[item.priority] || 0);
 }
 
 function Stat({ label, value, sub, tone, onClick, pressed }) {
@@ -81,9 +81,9 @@ export default function HomePage({ role }) {
   const scoped = roleItems.filter((i) => activeTool === "all" || i.tool === activeTool);
 
   const late = scoped.filter((i) => i.isLate).length;
-  const today = scoped.filter((i) => i.dueLabel === "Today").length;
+  const today = scoped.filter((i) => i.dueToday).length;
   const visible = scoped
-    .filter((i) => (focus === "late" ? i.isLate : focus === "today" ? i.dueLabel === "Today" : true))
+    .filter((i) => (focus === "late" ? i.isLate : focus === "today" ? i.dueToday : true))
     .sort((a, b) => attention(b) - attention(a));
   const us = visible.filter((i) => i.move === "us");
   const them = visible.filter((i) => i.move === "them");
